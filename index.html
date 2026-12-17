@@ -88,6 +88,51 @@ ol.hs li b{font-variant-numeric:tabular-nums}
 #brand img{width:240px;height:117px;object-fit:contain;display:block}
 #stage.playing #brand{display:none}
 @media (prefers-reduced-motion:reduce){#ans.bad{animation:none}}
+</style><style>
+#stage{position:fixed}
+html.port #stage{width:720px;display:flex;flex-direction:column}
+html.port #field{position:relative;left:auto;top:auto;flex:none;margin:0 auto}
+html.port #side{position:relative;left:auto;top:auto;width:720px;height:auto;flex:1;padding:14px 16px 16px;gap:12px}
+html.port .top h1{font-size:34px}
+html.port .tool{min-height:64px;font-size:26px;padding:0 16px}
+html.port .stats{gap:10px}
+html.port .stat{padding:4px 8px}
+html.port .stat b{font-size:44px}
+html.port .stat span{font-size:22px}
+html.port #ans{height:104px;font-size:84px;flex:none}
+html.port .pad{gap:10px}
+html.port .k{font-size:56px;min-height:72px}
+html.port .k.alt{font-size:30px}
+html.port #fire{min-height:96px;font-size:50px;flex:none}
+html.port .slogo{display:none}
+html.port .ov{padding:28px 24px 180px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+html.port #menu.show{display:block}
+html.port h2{font-size:60px}
+html.port .sub{font-size:26px;margin:8px 0 22px}
+html.port .sec{margin-bottom:22px}
+html.port .lab{font-size:28px}
+html.port .opt{font-size:28px;min-height:76px;padding:0 20px}
+html.port .tbl{grid-template-columns:repeat(6,minmax(0,1fr))}
+html.port .tbl .opt{font-size:40px;min-height:84px}
+html.port .mini{font-size:24px;min-height:56px}
+html.port .pair{gap:0 30px}
+html.port .go{min-height:100px;font-size:46px;padding:0 50px}
+html.port #menu .go{width:100%}
+html.port #menu>div:last-child{margin-top:10px}
+html.port .card{padding:22px 24px}
+html.port .card h3{font-size:34px}
+html.port ol.hs{font-size:28px}
+html.port .how{font-size:24px}
+html.port .mid{padding-top:60px!important}
+html.port .big{font-size:130px}
+html.port .grid6{grid-template-columns:repeat(3,minmax(0,1fr))}
+html.port .grid6 b{font-size:44px}
+html.port .chip{font-size:28px}
+html.port .save{flex-wrap:wrap;font-size:26px}
+html.port .save input{width:100%}
+html.port .btns{flex-direction:column;align-items:stretch;gap:14px}
+html.port #brand{width:220px;height:107px;border-radius:20px 0 0 0}
+html.port #brand img{width:176px;height:86px}
 </style></head><body>
 <div id="stage">
  <canvas id="field" width="1372" height="1080" aria-label="Game playfield"></canvas>
@@ -405,7 +450,7 @@ function saveScore(){if(!pending)return;const l=store.get('hs-'+pending.key,[]);
 $('#rSaveB').onclick=saveScore;$('#rName').addEventListener('keydown',e=>{if(e.key==='Enter')saveScore()});
 
 /* ---------- loop and scaling ---------- */
-function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);$('#stage').style.transform=`translate(-50%,-50%) scale(${s})`}
+function fit(){const st=$('#stage'),f=$('#field'),port=innerHeight>innerWidth*1.15;document.documentElement.classList.toggle('port',port);if(port){const s=innerWidth/720,h=Math.max(1150,innerHeight/s);st.style.height=h+'px';const fh=Math.max(330,Math.min(567,h-800));f.style.height=fh+'px';f.style.width=(fh*1372/1080)+'px';st.style.transform=`translate(-50%,-50%) scale(${Math.min(s,innerHeight/h)})`}else{st.style.height='';f.style.height='';f.style.width='';const s=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform=`translate(-50%,-50%) scale(${s})`}}
 addEventListener('resize',fit);fit();
 let prev=performance.now();
 function loop(t){const dt=Math.min(.05,(t-prev)/1000);prev=t;try{update(dt);tickFx(dt);draw();hud()}catch(e){console.error(e)}requestAnimationFrame(loop)}
